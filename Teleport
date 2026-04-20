@@ -1,0 +1,53 @@
+local player = game.Players.LocalPlayer
+
+local gui = Instance.new("ScreenGui", player.PlayerGui)
+
+local frame = Instance.new("Frame", gui)
+frame.Size = UDim2.new(0,220,0,140)
+frame.Position = UDim2.new(0,20,0,200)
+frame.BackgroundColor3 = Color3.fromRGB(0,0,0)
+frame.Active = true
+frame.Draggable = true
+
+local setBtn = Instance.new("TextButton", frame)
+setBtn.Size = UDim2.new(1,-20,0,50)
+setBtn.Position = UDim2.new(0,10,0,10)
+setBtn.Text = "Set Home"
+setBtn.TextScaled = true
+
+local tpBtn = Instance.new("TextButton", frame)
+tpBtn.Size = UDim2.new(1,-20,0,50)
+tpBtn.Position = UDim2.new(0,10,0,70)
+tpBtn.Text = "Teleport"
+tpBtn.TextScaled = true
+
+local savedCFrame = nil
+
+setBtn.MouseButton1Click:Connect(function()
+    local char = player.Character or player.CharacterAdded:Wait()
+    local hrp = char:FindFirstChild("HumanoidRootPart")
+    if hrp then
+        savedCFrame = hrp.CFrame
+        setBtn.Text = "✔"
+        task.wait(0.7)
+        setBtn.Text = "Set Home"
+    end
+end)
+
+tpBtn.MouseButton1Click:Connect(function()
+    if not savedCFrame then
+        tpBtn.Text = "!"
+        task.wait(0.7)
+        tpBtn.Text = "Teleport"
+        return
+    end
+
+    local char = player.Character or player.CharacterAdded:Wait()
+    local hrp = char:FindFirstChild("HumanoidRootPart")
+
+    if hrp then
+        hrp.AssemblyLinearVelocity = Vector3.new(0,0,0)
+        hrp.AssemblyAngularVelocity = Vector3.new(0,0,0)
+        hrp.CFrame = savedCFrame + Vector3.new(0,2.5,0)
+    end
+end)
